@@ -1,7 +1,7 @@
 # Báo Cáo Bài Tập Lớn — Lập Trình Web
 
 ## Thông Tin Sinh Viên
-- **Họ và tên:** Le Do Hoang Thien
+- **Họ và tên:** Lê Dỗ Hoàng Thiện
 - **Mã sinh viên:** K235480106068
 - **Lớp:** K59KMT
 - **Tên học phần:** Lap trinh Web
