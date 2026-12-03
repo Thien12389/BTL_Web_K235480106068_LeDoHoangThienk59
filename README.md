@@ -300,9 +300,7 @@ Lưu ý về kiểm chứng: Khi kiểm tra riêng endpoint API, em cũng mở t
 </body>
 </html
 ```
-
-
 ### 2.4. Tổng kết và bài học kinh nghiệm (Bài tập 2)
-- **Lỗi gặp phải:** Cần đồng bộ đường dẫn endpoint `/api/tacke` giữa Node-RED, quy tắc `proxy_pass` của Nginx và mã `fetch` ở phía giao diện để dữ liệu JSON trả về đúng cấu trúc và hiển thị ổn định.
-- **Phương pháp khắc phục:** Kiểm tra trực tiếp endpoint qua `curl`, theo dõi luồng trên Node-RED và xác minh dữ liệu hiển thị trên giao diện trình duyệt cũng như bảng dữ liệu trong MariaDB.
-- **Kiến thức rút ra:** Hiểu rõ cơ chế đi qua Reverse Proxy từ trình duyệt tới backend API và cơ sở dữ liệu, giúp tránh xung đột đường dẫn và lỗi gọi dữ liệu bất đồng bộ.
+- Lỗi gặp phải:** Cần đồng bộ đường dẫn endpoint `/api/tacke` giữa Node-RED, quy tắc `proxy_pass` của Nginx và mã `fetch` ở phía giao diện để dữ liệu JSON trả về đúng cấu trúc và hiển thị ổn định.
+- Phương pháp khắc phục:** Kiểm tra trực tiếp endpoint qua `curl`, theo dõi luồng trên Node-RED và xác minh dữ liệu hiển thị trên giao diện trình duyệt cũng như bảng dữ liệu trong MariaDB.
+- Kiến thức rút ra:** Hiểu rõ cơ chế đi qua Reverse Proxy từ trình duyệt tới backend API và cơ sở dữ liệu, giúp tránh xung đột đường dẫn và lỗi gọi dữ liệu bất đồng bộ.
