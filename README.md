@@ -39,6 +39,7 @@ Cấu hình Nginx phục vụ 02 website độc lập (`web1.local` và `web2.lo
 
 <img width="1920" height="1080" alt="1796291582454_185430250736224933_8779522501043926240_dcf27ebe53d4cf7305073ee2463c6120" src="https://github.com/user-attachments/assets/a911eb39-f3dd-469c-addc-7ab96843d555" />
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/572a87ce-f2cc-44b4-8fa8-08c00d6b9e97" />
 
 ### 1.4. Tổng kết và bài học kinh nghiệm (Bài tập 1)
 - **Lỗi gặp phải:** Khởi chạy sai tên service ban đầu (`btl_cloudflared` thay vì `cloudflared`), biến `CLOUDFLARE_TUNNEL_TOKEN` chưa được nạp ở lần chạy đầu, và tên miền chưa nằm dưới dạng zone trên tài khoản Cloudflare hiện tại khiến trình duyệt truy cập trực tiếp tên miền công khai bị lỗi phân giải DNS (`NXDOMAIN`).
