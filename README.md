@@ -58,7 +58,7 @@ Khởi tạo cơ sở dữ liệu `btl_web_db`, bảng `students` và dữ liệ
 ### 2.2. Xây dựng Backend API trên Node-RED
 Thiết kế luồng xử lý tại endpoint `/api/tacke` sử dụng các node `http in` (`GET /api/tacke`), `function`, truy vấn MariaDB (`btl_web_db`) và `http response` trả dữ liệu JSON về cho client.
 
-<img width="1920" height="1080" alt="1796285689331_185430250736224933_8779522501043926240_1f09a1682601c1bad9e208db0a08dcf7" src="https://github.com/user-attachments/assets/c41a4782-2d2b-4701-b8df-46d1769eb9d0" />
+<img width="1920" height="1080" alt="1796288740416_185430250736224933_8779522501043926240_b47bdf9cd9f0e8a19042d4fdc7ca371f" src="https://github.com/user-attachments/assets/d50df62d-deb6-4bdf-b494-aa0bc0ea3f33" />
 
 
 ### 2.3. Định tuyến Reverse Proxy trên Nginx & tích hợp Frontend HTML/JS
