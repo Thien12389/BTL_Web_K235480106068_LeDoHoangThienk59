@@ -60,7 +60,7 @@ Khởi tạo cơ sở dữ liệu `btl_web_db`, bảng `students` và dữ liệ
 Thiết kế luồng xử lý tại endpoint `/api/tacke` sử dụng các node `http in` (`GET /api/tacke`), `function`, truy vấn MariaDB (`btl_web_db`) và `http response` trả dữ liệu JSON về cho client.
 
 <img width="1920" height="1080" alt="1796288740416_185430250736224933_8779522501043926240_b47bdf9cd9f0e8a19042d4fdc7ca371f" src="https://github.com/user-attachments/assets/d50df62d-deb6-4bdf-b494-aa0bc0ea3f33" />
-
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6d9a5700-3d25-4f87-8f8a-f954584836b4" />
 
 ### 2.3. Định tuyến Reverse Proxy trên Nginx & tích hợp Frontend HTML/JS
 Cấu hình `location` và `proxy_pass` trên Nginx chuyển tiếp yêu cầu `/api/` tới Node-RED, kết hợp mã nguồn HTML/JavaScript (`fetch`) trên giao diện web để tải và hiển thị dữ liệu lên bảng.
