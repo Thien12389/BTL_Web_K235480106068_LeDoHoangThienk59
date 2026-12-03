@@ -188,115 +188,11 @@ Lưu ý về kiểm chứng: Khi kiểm tra riêng endpoint API, em cũng mở t
 
 <img width="1920" height="1080" alt="1796285671778_185430250736224933_8779522501043926240_17bc5c50d476599b6be63be880640e0b" src="https://github.com/user-attachments/assets/f5f62723-7eac-47e6-8ce5-ef9259bad1bc" />
 <img width="1920" height="1080" alt="1796289473333_185430250736224933_8779522501043926240_f38ab370f80b70f7aa9eedca267db73c" src="https://github.com/user-attachments/assets/92a0b6fc-41f1-4afa-8a3f-7c458e7aa007" />
-```nginx
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Website 1 - Le Do Hoang Thien</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 860px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1f2937;
-    }
-    .card {
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 24px;
-      background: #f9fafb;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-    }
-    th, td {
-      border: 1px solid #d1d5db;
-      padding: 10px 12px;
-      text-align: left;
-    }
-    th {
-      background: #e5e7eb;
-    }
-    .status {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: #374151;
-    }
-  </style>
-</head>
-<body>
-  <h1>WEBSITE 1 - MULTI-DOMAIN AND API CLIENT</h1>
 
-  <div class="card">
-    <h2>Thông tin sinh viên</h2>
-    <p><strong>Họ và tên:</strong> Lê Đỗ Hoàng Thiện</p>
-    <p><strong>Mã sinh viên:</strong> K235480106068</p>
-    <p><strong>Lớp:</strong> K59KMT</p>
-    <p><strong>Tên học phần:</strong> Lập trình Web</p>
-  </div>
+2.4. Tổng kết và bài học kinh nghiệm (Bài tập 2)
 
-  <div class="card">
-    <h2>Dữ liệu từ API (/api/tacke)</h2>
-    <button id="reloadBtn" type="button">Tải lại dữ liệu</button>
-    <p id="statusText" class="status">Đang tải dữ liệu...</p>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Tên</th>
-          <th>Số tiền</th>
-        </tr>
-      </thead>
-      <tbody id="studentTableBody"></tbody>
-    </table>
-  </div>
+Lỗi gặp phải: Cần đồng bộ đường dẫn endpoint /api/tacke giữa Node-RED, quy tắc proxy_pass của Nginx và mã fetch ở phía giao diện để dữ liệu JSON trả về đúng cấu trúc và hiển thị ổn định.
 
-  <script>
-    async function loadStudents() {
-      const statusEl = document.getElementById("statusText");
-      const tbodyEl = document.getElementById("studentTableBody");
-      statusEl.textContent = "Đang gọi API /api/tacke...";
-      tbodyEl.innerHTML = "";
+Phương pháp khắc phục: Kiểm tra trực tiếp endpoint qua curl và trình duyệt, theo dõi luồng trên Node-RED và xác minh dữ liệu hiển thị trên giao diện trình duyệt cũng như bảng dữ liệu trong MariaDB.
 
-      try {
-        const res = await fetch("/api/tacke");
-        if (!res.ok) {
-          throw new Error("HTTP status " + res.status);
-        }
-        const data = await res.json();
-        statusEl.textContent = data.msg || "Thành công";
-
-        const list = Array.isArray(data.dssv) ? data.dssv : [];
-        list.forEach((item, index) => {
-          const tr = document.createElement("tr");
-          const idCell = document.createElement("td");
-          const nameCell = document.createElement("td");
-          const moneyCell = document.createElement("td");
-
-          idCell.textContent = item.id !== undefined ? item.id : index + 1;
-          nameCell.textContent = item.name ?? "";
-          moneyCell.textContent = item.money ?? "";
-
-          tr.appendChild(idCell);
-          tr.appendChild(nameCell);
-          tr.appendChild(moneyCell);
-          tbodyEl.appendChild(tr);
-        });
-      } catch (err) {
-        statusEl.textContent = "Lỗi khi tải dữ liệu: " + err.message;
-      }
-    }
-
-    document.getElementById("reloadBtn").addEventListener("click", loadStudents);
-    window.addEventListener("DOMContentLoaded", loadStudents);
-  </script>
-</body>
-</html
-```
+Kiến thức rút ra: Hiểu rõ cơ chế đi qua Reverse Proxy từ trình duyệt tới backend API và cơ sở dữ liệu, giúp tránh xung đột đường dẫn và lỗi gọi dữ liệu bất đồng bộ.
