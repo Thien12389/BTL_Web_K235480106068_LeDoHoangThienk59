@@ -66,10 +66,11 @@ Thiết kế luồng xử lý tại endpoint `/api/tacke` sử dụng các node 
 Cấu hình `location` và `proxy_pass` trên Nginx chuyển tiếp yêu cầu `/api/` tới Node-RED, kết hợp mã nguồn HTML/JavaScript (`fetch`) trên giao diện web để tải và hiển thị dữ liệu lên bảng.
 
 ```html
-<!-- Dán mã nguồn HTML/JavaScript gọi API của bạn vào đây -->
+
 ```
 
 <img width="1920" height="1080" alt="1796285671778_185430250736224933_8779522501043926240_17bc5c50d476599b6be63be880640e0b" src="https://github.com/user-attachments/assets/f5f62723-7eac-47e6-8ce5-ef9259bad1bc" />
+<img width="1920" height="1080" alt="1796289473333_185430250736224933_8779522501043926240_f38ab370f80b70f7aa9eedca267db73c" src="https://github.com/user-attachments/assets/92a0b6fc-41f1-4afa-8a3f-7c458e7aa007" />
 
 
 
